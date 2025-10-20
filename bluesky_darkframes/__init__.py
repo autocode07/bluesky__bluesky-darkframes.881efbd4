@@ -205,12 +205,6 @@ class DarkFramePreprocessor:
                 snapshot_changed = True
             else:
                 snapshot_changed = False
-            try:
-                snapshot = self.get_snapshot(state)
-            except NoMatchingSnapshot:
-                logger.info("Taking a new dark frame for state=%r", state)
-                snapshot = yield from self.dark_plan(self.detector)
-                self.add_snapshot(snapshot, state)
             if snapshot_changed or force_read:
                 logger.info("Creating a 'dark' Event for state=%r", state)
                 self._current_snapshot.set_snaphsot(snapshot)
